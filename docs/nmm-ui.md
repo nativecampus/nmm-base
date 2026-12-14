@@ -77,36 +77,9 @@ const theme: CustomThemeOptions = {
 
 ## Available components
 
-`@nativecampus/nmm-ui` 10.1 exports:
-
-- **Provider:** `NmmProvider` (alias `Nmm`), `useNmmDark`; props `theme`, `colorScheme`, `injectTokens`, `nonce`
-- **Theme:** `createNmmTheme`, `extendTheme`, `defaultTheme`, `themeToCssVars`, `themeTokensCss`, `unknownThemeTokens`, `readsThemeToken`, `getCustomColor`, `getCustomRadius`, `ThemePicker`; types `NmmTheme`, `NmmThemeTokenSet`, `ThemeTokens`, `CustomThemeOptions`
-- **Category colours:** `CATEGORY_COLOURS`, `CATEGORY_TEXT`, `categoryColour`
-- **Layout:** `Stack`, `Inline`, `Band`, `Surface`, `Measure`, `EditorLayout`, `CanvasControls`, `ColumnToggle`, `useEditorColumns`
-- **App shell:** `AppShell`, `TopBar`, `TopBarSpacer`, `Brand`, `BrandTile`, `Sidebar`, `SidebarSection`, `SidebarFooter`, `SidebarToggle`, `UserMenu`, `WorkspaceBar`, `WorkspaceBarQuery`, `PageContainer`, `PageHeader`, `Section`, `SectionLabel`, `Divider`
-- **Sign-in pages:** `AuthPage`, `AuthWait`
-- **Navigation:** `NavLink`, `TextLink`, `TabBar`, `Tab`, `Breadcrumbs`, `ActionMenu`, `MenuItem`, `MenuDivider`
-- **Primitives:** `Button`, `ButtonLink`, `Chip`, `StatusPill`, `Pip`, `NumberedPip`, `SalesPill`, `DiffTag`, `TypeIcon`, `Avatar`, `AvatarStack`, `KbdKey`, `CountBadge`, `Toggle`, `Card`, `Spinner`, `ControlStatus`
-- **Forms:** `Form`, `FormField`, `FormRow`, `FormStack`, `FormActions`, `Input`, `Textarea`, `Select`, `MoneyInput`, `MoneyRangeInput`, `Checkbox`, `Radio`, `Segmented`, `SearchInput`, `FilterChip`, `Picker`, `ColumnsPicker`, `OptionSearch`, `UploadPicker`, `ImageTile`
-- **Fields:** `FieldControl`, `FieldValue`, `FieldList`, `FieldRow`, `InlineEdit`
-- **Data:** `DataTable`, `Cell`, `OpenLink`, `TableCard`, `TableToolbar`, `FilterBar`, `Pagination`, `SectionHeader`, `StatTile`, `StatGrid`, `StackedBarRow`, `CompletionMeter`, `ActivityFeed`, `FigureTable`, `FactStrip`, `DetailShell`, `DetailHero`, `DetailList`, `DetailRow`, `SchemaDiffCard`, `Image`, `BrandMark`, `Swatch`
-- **Records:** `RecordHeader`, `RecordList`, `ConditionEditor`, `ProblemList`, `Problem`, `RoleList`, `RoleRow`, `ItemList`, `ItemRow`
-- **Choices:** `ChoiceRequirement`, `ChoiceSummary`
-- **Documents and conversation:** `FilePreview`, `Gallery`, `VersionList`, `FileList`, `LinkList`, `CommentComposer`, `CommentThread`, `ThreadList`
-- **Workflow:** `StatusStepper`, `ConditionRow`, `FsmState`, `FsmEdgeRow`, `StageList`, `StageItem`, `StageBoard`, `StageNav`, `StageNavItem`, `StagePanel`, `StageProgress`, `PanelSection`, `FactGrid`, `RequirementPanel`, `RequirementList`, `RequirementRow`, `RequirementMark`
-- **Plans and offers:** `DayTile`, `DayTileGroup`, `OfferCard`, `OfferGrid`
-- **Views and settings:** `ViewsSidebar`, `ViewsHome`, `ViewsList`, `SettingsLayout`, `Setting`
-- **Toolbar:** `Toolbar`, `ToolbarItem`, `ToolbarDivider`, `ToolbarText`, `ToolbarField`
-- **Overlays:** `Modal`, `Drawer`, `FloatingPanel`, `FloatingPanelGroup`, `Popover`, `Dropdown`, `Tooltip`, `ContextMenu`, `ConfirmDialog`, `FullScreen`, `Portal`
-- **Feedback:** `Toast`, `Notice`, `UndoBanner`, `WarningBanner`, `EmptyState`, `Skeleton`, `Loading`, `FeatureIntro`, `FailureBoundary`
-- **Dates:** `formatDate`, `formatDateRange`, `formatDateTime`, `formatRelativeDay`, `daysFrom`
-- **Hooks/util:** `useDisclosure`, `useKbdShortcut`, `useColorScheme`, `cx`
-- **Icons:** `Icon`, `ICON_NAMES`; type `IconName`
-- **Stylesheets:** `tokenCss`, `preflightCss`, `componentCss`, `componentClassNames`, `systemCss` (raw strings and class names, for callers that inject them directly)
-
-Other entry points:
-
-- `@nativecampus/nmm-ui/extended`: `extendedStylesheet`, the stylesheet whose rules read component tokens (see "Provider and theme").
-- `@nativecampus/nmm-ui/phosphor`: `phosphorIcons`, the Phosphor icon set, given to a theme as `icons: { set: phosphorIcons }`.
-- `@nativecampus/nmm-ui/report`: the report views (`ReportView`, `ReportFrame`, `ReportBlockView`, `ReportFigure`) and their schema; `@nativecampus/nmm-ui/report/server`: `renderReport`.
-- `@nativecampus/nmm-ui/design-system.css`: the Tailwind v4 `@theme` stylesheet, for an application's stylesheet to import after `@import "tailwindcss"`.
+The package carries its README: after `npm install` it is at
+`node_modules/@nativecampus/nmm-ui/README.md` in the folder the install ran in,
+and its "Exports" lists
+every component, hook and theme function of the installed version and the
+package's other entry points. It comes from Gemfury with the package, so the read
+token is all a developer needs to read it.
