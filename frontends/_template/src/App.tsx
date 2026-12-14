@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NmmProvider, Card, StatusPill } from "nmm-ui";
+import { NmmProvider, Card, StatusPill } from "@nativecampus/nmm-ui";
 
 type Kind = "in-progress" | "completed" | "cancelled";
 

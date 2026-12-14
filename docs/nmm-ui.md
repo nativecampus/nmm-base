@@ -11,23 +11,32 @@ own primitives. `native-ui` is the per-project alternative (`docs/native-ui.md`)
 
 ## Installation
 
-`nmm-ui` is not yet published to the public npm registry. It is consumed as a git
-dependency from `nativecampus/nmm-ui`; its `prepare` script builds `dist/` on
-install. The Vite SPA scaffold under `frontends/_template/` already declares it:
+`@nativecampus/nmm-ui` is released to the nativecampus Gemfury index. The template
+reads the `@nativecampus` scope from Gemfury with a read token, through
+`frontends/_template/.npmrc`:
 
-```json
-"nmm-ui": "github:nativecampus/nmm-ui"
+```
+@nativecampus:registry=https://npm.fury.io/nativecampus/
+//npm.fury.io/nativecampus/:_authToken=${GEMFURY_READ_TOKEN}
 ```
 
-Resolving it requires git access to the `nativecampus/nmm-ui` repository (SSH) at
-`npm install` time. Once `nmm-ui` is published to a registry, the dependency can
-be pinned by version instead.
+`GEMFURY_READ_TOKEN` is set in the environment when `npm install` runs (it is in
+`.env.example`; `set -a && . ../../.env; set +a` loads it from the repo's `.env`).
+The template declares the library and its peer dependencies:
+
+```json
+"@nativecampus/nmm-contracts": "^1.1.0",
+"@nativecampus/nmm-report-contract": "^1.0.2",
+"@nativecampus/nmm-ui": "^10.1.0"
+```
 
 ### Peer dependencies
 
-`nmm-ui` peers only on React (`>=18`), satisfied by the template's React 19:
+`@nativecampus/nmm-ui` peers on React and on the two contract packages:
 
-- `react@>=18`, `react-dom@>=18`
+- `react@>=18`, `react-dom@>=18` (the template's React 19)
+- `@nativecampus/nmm-contracts` and `@nativecampus/nmm-report-contract`, at
+  `>=1.0.0 <2.0.0`
 
 ## Provider and theme
 
@@ -35,7 +44,7 @@ Wrap the app in `NmmProvider` to inject the NMM design tokens (see
 `frontends/_template/src/App.tsx`):
 
 ```tsx
-import { NmmProvider, Card, Button, StatusPill } from "nmm-ui";
+import { NmmProvider, Card, Button, StatusPill } from "@nativecampus/nmm-ui";
 
 <NmmProvider>
   <Card pad={24}>
@@ -46,25 +55,27 @@ import { NmmProvider, Card, Button, StatusPill } from "nmm-ui";
 ```
 
 `NmmProvider` accepts white-label overrides directly via its `theme` prop. Options:
-`injectTokens` (default true), `loadFonts` (default false — webfont fetching is
-opt-in for privacy/offline hosts), `nonce` (for a strict Content-Security-Policy).
+`colorScheme` (`light`, the default, `dark` or `system`), `injectTokens` (default
+true) and `nonce` (for a strict Content-Security-Policy). No webfont is loaded.
 
 For white-label SPAs that re-skin the panel, `createNmmTheme` deep-merges
 `CustomThemeOptions` (partial `colors` / `radii` / `fonts`) onto the defaults and
 returns a resolved `NmmTheme` — see `frontends/_template/src/nmm-ui-theme-example.tsx`.
 
+A theme that sets component tokens (`tokens`, such as `--btn-primary-background`)
+also gives the extended stylesheet. Without it the provider injects nmm-ui
+5.2.0's stylesheet, whose rules state their values and read no component token:
+
+```tsx
+import { extendedStylesheet } from "@nativecampus/nmm-ui/extended";
+
+const theme: CustomThemeOptions = {
+  extended: extendedStylesheet,
+  tokens: { name: "app", light: { "--btn-primary-background": "#111111" } },
+};
+```
+
 ## Available components
 
-From `nmm-ui`'s `dist/index.d.ts`:
-
-- **Components (11 primitives)** — `Button`, `Chip`, `StatusPill`, `Card`,
-  `Avatar`, `FilterChip`, `Input`, `Checkbox`, `KbdKey`, `CountBadge`, `NavLink`.
-- **Icons** — `Icon` (a Lucide/Feather-family line set) and the `IconName` union.
-- **Provider** — `NmmProvider` / `Nmm`.
-- **Theme** — `createNmmTheme`, `extendTheme`, `defaultTheme`, `themeToCssVars`,
-  `getCustomColor`, `getCustomRadius`; types `NmmTheme`, `CustomThemeOptions`.
-- **Tokens** — `tokenCss` and `fontImportCss` (raw stylesheet strings, if you
-  prefer to inject them yourself).
-
-See the [nmm-ui README](https://github.com/nativecampus/nmm-ui) for usage and the
-`examples/admin` demo.
+The [nmm-ui README](https://github.com/nativecampus/nmm-ui)'s "Exports" lists
+every component, hook and theme function, and its `examples/admin` demo uses them.

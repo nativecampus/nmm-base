@@ -9,7 +9,7 @@
 // This file is a reference, not wired into the app. The default scaffold uses
 // native-ui; see docs/nmm-ui.md to switch a project to nmm-ui.
 
-import { NmmProvider, createNmmTheme, Card, Button, StatusPill, type CustomThemeOptions } from "nmm-ui";
+import { NmmProvider, createNmmTheme, Card, Button, StatusPill, type CustomThemeOptions } from "@nativecampus/nmm-ui";
 
 // White-label overrides are deep-merged onto the default NMM theme.
 const publisherOverrides: CustomThemeOptions = {

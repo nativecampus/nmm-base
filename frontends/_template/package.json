@@ -11,7 +11,9 @@
     "mock": "prism mock ../../base-app.openapi.json --port 4010"
   },
   "dependencies": {
-    "nmm-ui": "github:nativecampus/nmm-ui",
+    "@nativecampus/nmm-contracts": "^1.1.0",
+    "@nativecampus/nmm-report-contract": "^1.0.2",
+    "@nativecampus/nmm-ui": "^10.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
